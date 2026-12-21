@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · Atlas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem("atlas-settings") || "null");
+          document.documentElement.dataset.theme = saved && saved.theme === "dark" ? "dark" : "light";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">Atlas</p>
+        <h1>Assistant settings</h1>
+        <p class="lede">
+          Choose how Atlas introduces itself, which model it uses, and how long it answers.
+          Settings stay in this browser and are not sent to a server.
+        </p>
+      </header>
+
+      <section class="preview" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Preview</h2>
+        <p id="preview-greeting" class="preview-greeting"></p>
+        <p id="preview-meta" class="preview-meta"></p>
+      </section>
+
+      <form id="settings-form" class="settings" novalidate>
+        <fieldset>
+          <legend>Identity</legend>
+          <div class="field">
+            <label for="display-name">Display name</label>
+            <input
+              id="display-name"
+              name="displayName"
+              type="text"
+              required
+              maxlength="40"
+              autocomplete="nickname"
+              spellcheck="false"
+              aria-describedby="display-name-hint display-name-error"
+            >
+            <p id="display-name-hint" class="hint">Shown when Atlas greets you. Up to 40 characters.</p>
+            <p id="display-name-error" class="error" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Model</legend>
+          <div class="field">
+            <label for="model">Response model</label>
+            <select id="model" name="model" aria-describedby="model-hint">
+              <option value="swift">Swift — short, fast answers</option>
+              <option value="balanced">Balanced — everyday use</option>
+              <option value="deep">Deep — slower, more careful answers</option>
+            </select>
+            <p id="model-hint" class="hint">Pick the style of model Atlas should prefer.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Replies</legend>
+          <div class="field">
+            <label for="creativity">Creativity <span id="creativity-value" class="value"></span></label>
+            <input
+              id="creativity"
+              name="creativity"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              aria-describedby="creativity-hint"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+            <p id="creativity-hint" class="hint">Lower stays closer to the facts. Higher varies the wording more.</p>
+          </div>
+
+          <div class="field">
+            <p id="length-label" class="group-label">Reply length</p>
+            <div class="choices" role="radiogroup" aria-labelledby="length-label">
+              <label class="choice">
+                <input type="radio" name="replyLength" value="brief">
+                <span>Brief</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="replyLength" value="balanced">
+                <span>Balanced</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="replyLength" value="detailed">
+                <span>Detailed</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Instructions</legend>
+          <div class="field">
+            <label for="instructions">Custom instructions</label>
+            <textarea
+              id="instructions"
+              name="instructions"
+              rows="5"
+              maxlength="500"
+              aria-describedby="instructions-hint instructions-count instructions-error"
+            ></textarea>
+            <div class="field-foot">
+              <p id="instructions-hint" class="hint">Optional. Tell Atlas what to remember, such as tone or topics to avoid.</p>
+              <p id="instructions-count" class="count">0 / 500</p>
+            </div>
+            <p id="instructions-error" class="error" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Appearance</legend>
+          <div class="field">
+            <p id="theme-label" class="group-label">Theme</p>
+            <div class="choices" role="radiogroup" aria-labelledby="theme-label">
+              <label class="choice">
+                <input type="radio" name="theme" value="light">
+                <span>Light</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="theme" value="dark">
+                <span>Dark</span>
+              </label>
+            </div>
+            <p class="hint">The theme updates right away. Save settings to keep it after you reload.</p>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+          <div class="buttons">
+            <button id="reset-button" type="reset">Reset to defaults</button>
+            <button id="save-button" type="submit">Save settings</button>
+          </div>
+        </div>
+      </form>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
