@@ -1,6 +1,6 @@
 # Frontend AI Capstone
 
-A beginner-friendly frontend project for the Frontend AI Engineering track. The goal is to build a small, accessible web app with HTML, CSS, and JavaScript while practicing AI-assisted coding and Git/GitHub.
+This repository is a starter kit for the Frontend AI Engineering track. The application is not implemented yet. These files give you a place to build a small, accessible web page with HTML, CSS, and JavaScript, and to practice AI-assisted coding and Git.
 
 ## Project goals
 
@@ -11,30 +11,58 @@ A beginner-friendly frontend project for the Frontend AI Engineering track. The 
 
 ## Tech stack
 
-- HTML
-- CSS
-- JavaScript
-- Node.js and npm
+The intended frontend stack is:
+
+- **HTML** for the page structure
+- **CSS** for layout and presentation
+- **JavaScript** for behavior in the browser
+
+Node.js and npm are development tools. Use them to check that your machine is ready and, later, to serve the project while you work. The page itself runs in the browser from HTML, CSS, and JavaScript.
+
+## Project structure
+
+Files in the repository today:
+
+```text
+frontend-ai-capstone/
+├── .gitignore    # Ignores dependencies, build output, and env files
+├── CLAUDE.md     # Project conventions for AI-assisted work
+├── LICENSE       # MIT license
+└── README.md     # This guide
+```
+
+Frontend files planned for the app, and not created yet:
+
+```text
+frontend-ai-capstone/
+├── index.html    # Page structure
+├── styles.css    # Layout and visual design
+└── script.js     # Browser behavior
+```
 
 ## Getting started
 
-You need [Node.js LTS](https://nodejs.org/) installed. npm is included with Node.js. Confirm both are available:
+Install [Node.js LTS](https://nodejs.org/). npm comes with Node.js. Confirm both are available:
 
 ```bash
 node -v
 npm -v
 ```
 
-Then clone this repository and open the project folder:
+Clone this repository and open the project folder:
 
 ```bash
 git clone https://github.com/Satya-712/frontend-ai-capstone.git
 cd frontend-ai-capstone
 ```
 
-Open the project in your editor. As HTML, CSS, and JavaScript files are added, you can preview them in the browser by opening `index.html` or by serving the folder with a local static server.
+Open the project in your editor. Do not commit secrets or `.env` files.
 
-Do not commit secrets or `.env` files.
+## Running the app
+
+The application cannot be run yet. `index.html`, `styles.css`, and `script.js` have not been created, so there is no page to open.
+
+When those files exist, preview the app by opening `index.html` in a browser, or by serving this folder with a local static server.
 
 ## License
 
