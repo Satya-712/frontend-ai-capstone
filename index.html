@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Assistant Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#settings-form">Skip to settings</a>
+
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Workspace Preferences</p>
+          <h1>AI Assistant Settings</h1>
+        </div>
+      </div>
+      <p class="page-subtitle">
+        Customize how your assistant greets you, reasons through prompts, and appears on this device.
+      </p>
+
+      <div class="greeting-card" aria-live="polite" aria-atomic="true">
+        <span class="greeting-badge">Live preview</span>
+        <p id="greeting-preview" class="greeting-text">Hello, Alex! How can I help you today?</p>
+      </div>
+    </header>
+
+    <main>
+      <div id="recovery-notice" class="notice-banner" role="status" aria-live="polite" hidden></div>
+
+      <form id="settings-form" class="settings-form" novalidate>
+        <section class="settings-card" aria-labelledby="profile-heading">
+          <div class="section-header">
+            <h2 id="profile-heading">Profile</h2>
+            <p class="section-description">Choose how the assistant addresses you in conversations.</p>
+          </div>
+
+          <div class="field">
+            <label for="display-name">Display name</label>
+            <input
+              id="display-name"
+              name="displayName"
+              type="text"
+              autocomplete="name"
+              required
+              placeholder="Enter your name"
+              aria-describedby="display-name-hint display-name-error"
+              value="Alex"
+            >
+            <p id="display-name-hint" class="field-hint">
+              Leading and trailing spaces are trimmed automatically. Name cannot be empty.
+            </p>
+            <p id="display-name-error" class="field-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="settings-card" aria-labelledby="behavior-heading">
+          <div class="section-header">
+            <h2 id="behavior-heading">Model &amp; Response Behavior</h2>
+            <p class="section-description">Tune speed, depth, creativity, and detail level for replies.</p>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="ai-model">AI model</label>
+              <div class="select-wrapper">
+                <select id="ai-model" name="model" aria-describedby="ai-model-description">
+                  <option value="swift">Swift</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="deep">Deep</option>
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <p id="ai-model-description" class="field-hint">
+                Balanced speed and reasoning quality for everyday tasks.
+              </p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="creativity">Creativity</label>
+                <output id="creativity-value" class="value-pill" for="creativity">0.7 &mdash; Creative</output>
+              </div>
+              <input
+                id="creativity"
+                name="creativity"
+                type="range"
+                min="0"
+                max="1"
+                step="0.1"
+                value="0.7"
+                aria-describedby="creativity-hint creativity-value"
+              >
+              <div class="range-scale" aria-hidden="true">
+                <span>0.0 Focused</span>
+                <span>0.5 Moderate</span>
+                <span>1.0 Expressive</span>
+              </div>
+              <p id="creativity-hint" class="field-hint">
+                Lower values stay deterministic and direct; higher values explore more varied phrasing.
+              </p>
+            </div>
+          </div>
+
+          <fieldset class="field radio-fieldset">
+            <div class="label-row">
+              <legend>Reply length</legend>
+              <output id="reply-length-value" class="value-pill" for="reply-length-short reply-length-medium reply-length-long">Medium</output>
+            </div>
+            <div class="segmented-group">
+              <div class="segmented-option">
+                <input id="reply-length-short" type="radio" name="replyLength" value="short">
+                <label for="reply-length-short">
+                  <span class="option-title">Short</span>
+                  <span class="option-meta">Concise summary</span>
+                </label>
+              </div>
+              <div class="segmented-option">
+                <input id="reply-length-medium" type="radio" name="replyLength" value="medium" checked>
+                <label for="reply-length-medium">
+                  <span class="option-title">Medium</span>
+                  <span class="option-meta">Clear &amp; balanced</span>
+                </label>
+              </div>
+              <div class="segmented-option">
+                <input id="reply-length-long" type="radio" name="replyLength" value="long">
+                <label for="reply-length-long">
+                  <span class="option-title">Long</span>
+                  <span class="option-meta">In-depth detail</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="custom-instructions">Custom instructions</label>
+              <output id="instructions-counter" class="char-counter" for="custom-instructions" aria-live="polite">
+                0 / 500 characters
+              </output>
+            </div>
+            <textarea
+              id="custom-instructions"
+              name="customInstructions"
+              rows="5"
+              maxlength="500"
+              placeholder="Example: Prefer bullet points, explain trade-offs clearly, and include short code examples."
+              aria-describedby="instructions-hint instructions-counter instructions-error"
+            ></textarea>
+            <p id="instructions-hint" class="field-hint">
+              Optional guidance applied to every response. Up to 500 characters.
+            </p>
+            <p id="instructions-error" class="field-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="settings-card" aria-labelledby="appearance-heading">
+          <div class="section-header">
+            <h2 id="appearance-heading">Appearance</h2>
+            <p class="section-description">Theme changes preview immediately. Save to keep your preference after reload.</p>
+          </div>
+
+          <fieldset class="field radio-fieldset">
+            <legend class="sr-only">Color theme</legend>
+            <div class="theme-group">
+              <div class="theme-option">
+                <input id="theme-light" type="radio" name="theme" value="light" checked>
+                <label for="theme-light">
+                  <span class="theme-swatch theme-swatch-light" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                  </span>
+                  <span class="theme-copy">
+                    <span class="option-title">Light</span>
+                    <span class="option-meta">Bright canvas for daylight</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="theme-option">
+                <input id="theme-dark" type="radio" name="theme" value="dark">
+                <label for="theme-dark">
+                  <span class="theme-swatch theme-swatch-dark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                  </span>
+                  <span class="theme-copy">
+                    <span class="option-title">Dark</span>
+                    <span class="option-meta">Low-glare slate surface</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </section>
+
+        <div class="action-bar">
+          <div class="status-cluster">
+            <span id="save-state-indicator" class="status-dot" aria-hidden="true"></span>
+            <p id="status-message" class="status-text" role="status" aria-live="polite">
+              All changes saved locally.
+            </p>
+          </div>
+          <div class="action-buttons">
+            <button id="reset-btn" class="btn btn-secondary" type="button">Reset to defaults</button>
+            <button id="save-btn" class="btn btn-primary" type="submit" disabled>Save changes</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <footer class="page-footer">
+      <p>Settings are stored only in your browser&rsquo;s <code>localStorage</code> and never leave this device.</p>
+    </footer>
+  </div>
+
+  <dialog id="reset-dialog" class="confirm-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-desc">
+    <div class="dialog-body">
+      <h2 id="reset-dialog-title">Reset settings to defaults?</h2>
+      <p id="reset-dialog-desc">
+        This will restore your display name, AI model, creativity, reply length, custom instructions, and light theme to their default values.
+      </p>
+      <div class="dialog-actions">
+        <button id="cancel-reset-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirm-reset-btn" class="btn btn-danger" type="button">Reset settings</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
